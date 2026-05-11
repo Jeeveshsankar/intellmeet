@@ -16,7 +16,7 @@ import { clsx } from 'clsx';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useMeetingStore, type LayoutMode } from '../../store/useMeetingStore';
 
-const EMOJI_LIST = ['👍', '🔥', '❤️', '😂', '😮', '🙏', '👏', '✅', '🚀', '💡', '❓', '👋'];
+const EMOJI_LIST = [];
 const LAYOUT_MODES: LayoutMode[] = ['gallery', 'speaker', 'spotlight', 'sidebar'];
 const LAYOUT_LABELS: Record<LayoutMode, string> = {
   gallery: 'Gallery',

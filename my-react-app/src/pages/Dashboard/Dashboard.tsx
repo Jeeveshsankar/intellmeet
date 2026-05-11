@@ -19,7 +19,7 @@ export function DashboardPage() {
       </div>
 
       <div className="bg-[#0A1628] border border-white/10 rounded-xl p-8 min-h-[400px] flex items-center justify-center">
-        <p className="text-white/40">Dashboard Widgets Placeholder 🚧</p>
+        <p className="text-white/40">Dashboard Widgets Placeholder</p>
       </div>
     </div>
   );

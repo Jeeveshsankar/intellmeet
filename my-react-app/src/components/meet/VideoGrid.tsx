@@ -333,7 +333,7 @@ const VideoGrid: React.FC = () => {
           {isHostOnly && mediaPermission === 'granted' && (
             <div className="absolute inset-x-0 bottom-16 flex justify-center z-30 pointer-events-none">
               <div className="bg-white/90 backdrop-blur-md border border-zinc-200 rounded-xl px-5 py-3 shadow-lg">
-                <p className="text-sm font-medium text-zinc-600">Waiting for participants to join…</p>
+                <p className="text-sm font-medium text-zinc-600">Waiting for participants to join...</p>
               </div>
             </div>
           )}

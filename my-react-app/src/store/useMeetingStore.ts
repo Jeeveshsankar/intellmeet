@@ -201,7 +201,7 @@ export const useMeetingStore = create<MeetingState>()(
       aiStatus: 'online',
 
       transcript: [],
-      aiSummary: 'Waiting for meeting to begin…',
+      aiSummary: 'Waiting for meeting to begin...',
       actionItems: [],
       timeline: [
         { id: uuidv4(), timestamp: Date.now(), label: 'Meeting Started', type: 'summary' }

@@ -35,7 +35,7 @@ const Hero: React.FC = () => {
     ];
 
     const animate = (t: number) => {
-      if (!isVisible || document.hidden) return; // 🛑 skip if off-screen or tab hidden
+      if (!isVisible || document.hidden) return; // skip if off-screen or tab hidden
       ctx.clearRect(0, 0, w, h);
       ctx.globalAlpha = 0.12;
       ctx.filter = 'blur(160px)';

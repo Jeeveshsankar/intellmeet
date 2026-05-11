@@ -85,7 +85,7 @@ export function TeamChat() {
                     </div>
                     <div className="relative group">
                         <p className="text-white/70 leading-relaxed max-w-2xl bg-white/5 px-5 py-3 rounded-2xl rounded-tl-none border border-white/5 transition-all group-hover:border-white/10">
-                            Hi everyone! Just finished uploading the latest UI specs to the Project X board. Let me know what you think! 🚀
+                            Hi everyone! Just finished uploading the latest UI specs to the Project X board. Let me know what you think!
                         </p>
                     </div>
                 </div>
@@ -99,7 +99,7 @@ export function TeamChat() {
                         <span className="text-[10px] text-white/20 uppercase tracking-widest font-black">10:48 AM</span>
                     </div>
                     <p className="text-white/70 leading-relaxed max-w-2xl bg-white/10 px-5 py-3 rounded-2xl rounded-tl-none border border-white/10">
-                        Looks amazing Jane! Love the new dark navy theme. 👏
+                        Looks amazing Jane! Love the new dark navy theme.
                     </p>
                 </div>
             </div>

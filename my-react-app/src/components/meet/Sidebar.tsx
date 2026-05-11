@@ -21,11 +21,11 @@ const formatSize = (bytes: number) => {
 };
 
 const getFileIcon = (type: string) => {
-  if (type.startsWith('image/')) return '🖼️';
-  if (type === 'application/pdf') return '📄';
-  if (type.includes('word') || type.includes('docx')) return '📝';
-  if (type.includes('sheet') || type.includes('xlsx')) return '📊';
-  return '📎';
+  if (type.startsWith('image/')) return 'IMG';
+  if (type === 'application/pdf') return 'PDF';
+  if (type.includes('word') || type.includes('docx')) return 'DOC';
+  if (type.includes('sheet') || type.includes('xlsx')) return 'XLS';
+  return 'FILE';
 };
 
 const qualityDot = (q: string) =>
@@ -47,7 +47,7 @@ const ChatTab: React.FC = () => {
     setText('');
   };
 
-  const REACTION_EMOJIS = ['👍', '❤️', '😂', '🔥', '👏'];
+  const REACTION_EMOJIS = [];
 
   return (
     <div className="flex flex-col h-full">
