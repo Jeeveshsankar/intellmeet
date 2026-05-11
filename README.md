@@ -1,51 +1,119 @@
-# IntellMeet - AI-Powered Enterprise Meeting Platform
+# IntellMeet: AI-Powered Enterprise Meeting Intelligence
 
-IntellMeet is a production-grade full-stack MERN application designed seamlessly to integrate intelligent video conferencing, team communication, and Kanban-style project management. It heavily features OpenAI integration for meeting intelligence (Transcription, Summarization, and Action Items).
+IntellMeet is a next-generation, full-stack enterprise collaboration platform that transforms video conferencing into actionable intelligence. By leveraging a high-performance MERN architecture integrated with OpenAI's GPT-4o and Whisper, IntellMeet automates meeting documentation, synthesizes real-time transcripts into strategic action items, and bridges the gap between synchronous communication and asynchronous productivity through a native Kanban ecosystem.
 
-## Tech Stack
-- **Frontend**: React 19, TypeScript, Vite, Tailwind CSS v4, shadcn/ui, Zustand, TanStack Query
-- **Backend**: Node.js, Express, MongoDB, Mongoose, Redis
-- **Real-Time**: Socket.io, WebRTC (Multi-participant video)
-- **AI Processing**: OpenAI API (Whisper & GPT-4o)
-- **Infrastructure**: Docker Multi-stage containers, Cloudinary (Assets/Recordings)
+## Vision and Strategic Value
+In the modern enterprise, the primary bottleneck to velocity is the "Information Leak" occurring in unrecorded or unstructured meetings. IntellMeet solves this by creating a persistent, searchable, and intelligent knowledge base for every team interaction.
+
+- **Automated Intelligence**: Zero-latency transcription and summarization.
+- **Collaborative Execution**: Integrated task management derived directly from AI insights.
+- **Scalable Architecture**: Built on a robust, containerized micro-services foundation.
+
+---
 
 ## System Architecture
 
-The monorepo structure contains:
-- `my-react-app`: The React Vite highly-optimized client frontend
-- `server`: The robust Node.js/Express backend API and WebSocket server
-- `docker-compose.yml`: For containerized database, redis, and service deployments
+```mermaid
+graph TD
+    User((User/Client)) -->|React 19 + Vite| Frontend[Frontend Stage]
+    Frontend -->|Socket.io| WS[WebSocket Server]
+    Frontend -->|REST| API[Express API Gateway]
+    
+    subgraph "Backend Core"
+        API -->|Mongoose| MongoDB[(MongoDB Atlas)]
+        API -->|Redis Client| Cache[(Redis Cache)]
+        API -->|Middleware| Auth[JWT/Bcrypt Auth]
+    end
+    
+    subgraph "AI Intelligence Pipeline"
+        WS -->|Media Streams| Whisper[OpenAI Whisper]
+        Whisper -->|Transcripts| GPT4[GPT-4o Engine]
+        GPT4 -->|Action Items| Tasks[Kanban Store]
+    end
+    
+    API -->|Storage| Cloudinary[Cloudinary CDN]
+```
 
-### Key Features Fully Specified
-1. **Meeting Lobby & Live Rooms**: Built-in camera/mic checks, up to 50 active WebRTC participant grids, screen sharing, recording.
-2. **AI Post-Meeting Intelligence**: Automatic meeting recording transcription (Whisper) and GPT-4o Action Item generation.
-3. **Task Kanban Board**: Live drag-and-drop workspace derived from AI action items.
-4. **Team Chat Navigation**: Real-time Socket.io team channels, direct messages, inline attachments.
+## Core Technology Stack
+
+### Frontend Ecosystem
+- **Framework**: React 19 (Fiber) with TypeScript.
+- **Styling**: Tailwind CSS v4 + Framer Motion for cinematic UI transitions.
+- **State Management**: Zustand (Global) + TanStack Query (Server Cache).
+- **Communication**: Simple-Peer (WebRTC) + Socket.io-client.
+
+### Backend Infrastructure
+- **Runtime**: Node.js v20+ with Express.
+- **Persistence**: MongoDB (NoSQL) for high-velocity data ingestion.
+- **Caching**: Redis for real-time presence and message queuing.
+- **Intelligence**: OpenAI API Integration (Whisper-1 & GPT-4o).
+
+---
+
+## Data Flow: Meeting Intelligence Lifecycle
+
+```mermaid
+sequenceDiagram
+    participant P as Participant
+    participant S as Socket.io
+    participant AI as OpenAI Service
+    participant DB as Database
+    participant K as Kanban Board
+
+    P->>S: Real-time Audio Stream
+    S->>AI: Whisper Speech-to-Text
+    AI-->>S: Transcript Chunk
+    S->>P: Live Captions
+    P->>S: End Meeting Signal
+    S->>AI: Aggregate Transcript Analysis
+    AI-->>S: Action Items & Summary
+    S->>DB: Persist Meeting Intelligence
+    DB->>K: Populate Collaborative Tasks
+```
+
+## Implementation Roadmap
+
+- [x] **Phase 1**: Core WebRTC mesh networking and real-time Socket.io signaling.
+- [x] **Phase 2**: JWT-based secure authentication and team workspace isolation.
+- [x] **Phase 3**: AI Pipeline integration (Transcription + GPT-4o Summarization).
+- [x] **Phase 4**: Native Kanban board with live synchronization.
+- [ ] **Phase 5**: Advanced Analytics and Organizational Intelligence Dashboard.
+
+---
 
 ## Getting Started
 
-### Prerequisites
-- Node.js >= 20.x
-- Docker & Docker Compose
-- MongoDB (Running locally or hosted)
-- External API Keys (OpenAI, Cloudinary)
+### Infrastructure Requirements
+- **Node.js**: v20 or higher.
+- **Docker**: For containerized deployment.
+- **API Access**: OpenAI API Key, Cloudinary Credentials.
 
-### Installation
-1. Setup the Backend:
-```bash
-cd server
-npm install
-npm run dev
-```
+### Installation Procedure
+1. **Repository Setup**:
+   ```bash
+   git clone https://github.com/jeeveshsankar/intellmeet.git
+   cd intellmeet
+   ```
 
-2. Setup the Frontend:
-```bash
-cd my-react-app
-npm install
-npm run dev
-```
+2. **Environment Configuration**:
+   Create a `.env` file in the `/server` directory:
+   ```env
+   PORT=5000
+   MONGODB_URI=your_mongodb_uri
+   REDIS_URL=your_redis_url
+   OPENAI_API_KEY=your_key
+   ```
 
-3. Docker Quickstart:
-```bash
-docker-compose up --build
-```
+3. **Execution**:
+   ```bash
+   # Development Mode
+   npm run dev
+   
+   # Production (Docker)
+   docker-compose up --build
+   ```
+
+---
+
+## License
+Project developed for high-performance enterprise environments. All rights reserved.
